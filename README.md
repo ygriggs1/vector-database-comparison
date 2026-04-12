@@ -1,43 +1,42 @@
 # Vector Database Comparison
 
-A focused repository for comparing popular vector databases across performance, developer experience, and operational trade-offs. Use this repo to document experiments and benchmark results.
+> Empirical benchmarking of vector database systems for production retrieval-augmented generation pipelines.
 
-## Goals
-- Compare indexing and query latency across providers
-- Capture differences in pricing, hosting, and scaling models
-- Provide reproducible benchmark setups
+## Overview
 
-## Planned Comparisons
-- Pinecone
-- Weaviate
-- Qdrant
-- Milvus
-- pgvector
+This project systematically evaluates vector database candidates — including Pinecone, Weaviate, Qdrant, Chroma, and pgvector — across dimensions critical for LLM retrieval workloads: query latency, recall at k, index build time, and operational complexity. Results inform database selection for production RAG deployments where retrieval quality directly impacts generation faithfulness.
 
-## Benchmark Criteria
-- Ingestion throughput
-- Query latency (P50/P95)
-- Recall/precision under load
-- Operational complexity
+## Architecture
 
-## Project Structure
-- `benchmarks/` — scripts and configs for tests (to be added)
-- `docs/` — notes and summaries (to be added)
-- `data/` — sample datasets (to be added)
+- Standardized benchmark harness for consistent cross-system comparison
+- Configurable embedding models and dataset sizes for reproducible experiments
+- Metric aggregation across index types (HNSW, IVF, flat) and distance functions
+
+## Key Technical Highlights
+
+- Controlled evaluation methodology with fixed query sets and embedding models
+- Latency distributions (p50/p95/p99) under simulated production retrieval workloads
+- Cost-performance trade-off analysis across managed and self-hosted deployments
+
+## Stack
+
+Python, vector DB SDKs (Pinecone, Weaviate, Qdrant, Chroma), NumPy, Pandas
 
 ## Getting Started
-```sh
-# Clone the repo
-# Replace with your Git URL
 
-git clone <YOUR_GIT_URL>
+```bash
+git clone https://github.com/ygriggs1/vector-database-comparison.git
 cd vector-database-comparison
+
+pip install -r requirements.txt
+cp .env.example .env
+# Add your vector DB API keys to .env
 ```
 
-## Roadmap
-- Add baseline benchmark scripts
-- Add results table and charts
-- Publish a comparison matrix
+## Author
 
-## License
-MIT
+**Yurick "Yg" Griggs** — AI Systems Researcher & Agentic Infrastructure Architect
+
+- [GitHub](https://github.com/ygriggs1)
+- [LinkedIn](https://linkedin.com/in/yurick-griggs)
+- [Speaker Portfolio](https://sites.google.com/view/yurick-griggs-speaker)
